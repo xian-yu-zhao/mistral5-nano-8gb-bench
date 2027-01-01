@@ -1,0 +1,11 @@
+# Key lines excerpted from the Strata engine log; sanitized (user profile path -> %USERPROFILE%, GPU UUID redacted).
+[strata] 2026-12-31 10:27:36 engine started: %USERPROFILE%\AppData\Local\Strata\components\shapes\nemochonk\engine\0.1.99-windows-x86_64-cuda-cuda13\strata-nemochonk.exe --serve --model D:\models\mistral5-nano\NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-IQ2_XS.gguf --ctx 65536 --kv q8_0 --ram-gib 21.39
+[ncx-sm120-v3] Blackwell sm_120a Wave-3 Decode READY (SM=26, VRAM=8 GB, laptop=1, act=ActQ81, exact_warps=0, xl IQ1_S..IQ4_XS, fleet_table: NOT IN USE: not measured on this card, the kernels' defaults are used)
+[ncx] elastic KV (--kv-grow) ON (granule 2.0 MiB, ctx=65536, kv=q8_0 from --kv)
+[ncx] ARCH dev0 NVIDIA GeForce RTX 5060 Laptop GPU [pci=0000:01:00.0 uuid=GPU-<redacted>]: sm_120, 26 SMs, L2 32 MiB, VRAM 7.9 GiB (discrete) -> class BW-small, table: RTX 5080/5070 Ti/5070/5060 Ti (Vast, nc-vast 12-18): pool mode is copy/miss bound; prefill chunk 1024; CPU experts only on slow host links; dp4a experts + adaptive MTP | w1 rows/warp 4, w2 passes 4, graphs on (T<=8), scratch 1/8 [16..128] slots, reserve 0.375 GiB, drafting default on, tmax 1024, experts int8 dp4a, int8 activations
+[ncx] PLAN: context 0.78 + trunk 2.09 + state 0.06 (kv_max 0.39 elastic) + scratch 0.45 + experts 3.88 (pool 1842) = 7.27 GiB of budget 7.64 GiB
+[ncx] host link 27.8 GB/s (pinned H2D): CPU experts off (off at >= 18 GB/s)
+[ncx] pinned RAM tier: 21.39 GiB allocation failed (out of memory); backing off
+[ncx] experts: POOL 1287 exact-size hot slots + 128 scratch x 2.16 MiB (2.49 GiB VRAM, elastic VMM), pinned RAM 16.04 GiB, pageable RAM 0.29 GiB, seeded 1287 hot experts in 10.6s
+[ncx] READY: trunk 2.72 GiB + experts 2.49 GiB (pool) + state 0.03 GiB; GPU used 7.28 GiB of 7.93 GiB (plan 7.27 GiB, delta 15 MiB); load 13.7s
+[ncx] serve: speculative decode on (experts in VRAM 9%, expected hit mass 37%)

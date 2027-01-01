@@ -1,0 +1,23 @@
+# Key lines excerpted from the llama.cpp server log; sanitized (user profile path -> %USERPROFILE%).
+0.00.539.715 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.561.119 I srv    load_model: loading model 'D:\models\mistral5-nano\NemoChonk-Nano-95B-A7B-Preview-UD-Q2_K_XL.gguf'
+0.03.448.006 I common_moe_cache_fit: MoE cache arguments, 32712 MiB of experts in the CPU:
+0.03.448.012 I common_moe_cache_fit:   experts in the CPU     : kept as given
+0.03.448.013 I common_moe_cache_fit:   --ubatch-size          : 2048 (2153 MiB of compute buffers on the devices, the cache keeps 2074 MiB of experts in them during generation)
+0.03.448.013 I common_moe_cache_fit:   --load-mode            : auto (the host weights + 4096 MiB do not fit in the available RAM)
+0.03.448.014 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.50, kept as given
+0.03.448.014 I common_moe_cache_fit:   --threads              : 12, batch 12 (not changed)
+0.03.448.014 I common_moe_cache_fit:   --moe-cache-mib        : 1042 (7043 free - 3291 model - 226 context - 2153 compute - 256 margin - 72, at most the 33240 MiB of host weights)
+0.03.448.014 I common_moe_cache_fit:   --moe-cache-host-mib   : 21285 (27158 MiB of RAM available - 752 MiB of other host weights and buffers - 4096 - 1024 for the prompt cache (--cache-ram), the 32712 MiB of host experts do not fit)
+0.03.448.019 I common_moe_cache_fit: same as: --moe-cache-mib 1042 --moe-cache-host-mib 21285 --moe-cache-cpu-share 0.50 -lm auto -t 12 -tb 12 -ub 2048
+0.04.274.360 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.07.328.948 W impl: MoE cache budget is too small for 1 layers, they are not cached
+0.07.328.952 W impl: MoE cache budget is too small for 1 layers, they are not cached
+0.09.784.825 W impl: MoE cache budget is too small for 1 layers, they are not cached
+0.10.562.074 W impl: failed to pin the MoE host cache, the rest of it is in pageable memory
+0.12.359.474 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.12.359.493 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.12.359.515 W srv    load_model: --cache-disk is experimental, its behavior and file format can change in the future
+0.12.370.243 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.12.370.424 I srv  server_run_i: model loaded
+0.12.370.694 I srv  server_on_li: listening on http://localhost:8085

@@ -1,0 +1,23 @@
+# Key lines excerpted from the llama.cpp server log; sanitized (user profile path -> %USERPROFILE%).
+0.00.173.540 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.189.020 I srv    load_model: loading model 'D:\models\mistral5-nano\NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-IQ2_XS.gguf'
+0.02.898.499 I common_moe_cache_fit: MoE cache arguments, 25860 MiB of experts in the CPU:
+0.02.898.515 I common_moe_cache_fit:   experts in the CPU     : kept as given
+0.02.898.516 I common_moe_cache_fit:   --ubatch-size          : 4096, with --batch-size 4096 (2469 MiB of compute buffers on the devices, the cache keeps 2416 MiB of experts in them during generation)
+0.02.898.517 I common_moe_cache_fit:   --load-mode            : auto (the host weights + 4096 MiB do not fit in the available RAM)
+0.02.898.520 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.02.898.521 I common_moe_cache_fit:   --threads              : 12, batch 12 (not changed)
+0.02.898.522 I common_moe_cache_fit:   --moe-cache-mib        : 1786 (7043 free - 2231 model - 226 context - 2469 compute - 256 margin - 72, at most the 27396 MiB of host weights)
+0.02.898.523 I common_moe_cache_fit:   --moe-cache-host-mib   : 19525 (26629 MiB of RAM available - 1984 MiB of other host weights and buffers - 4096 - 1024 for the prompt cache (--cache-ram), the 25860 MiB of host experts do not fit)
+0.02.898.535 I common_moe_cache_fit: same as: --moe-cache-mib 1786 --moe-cache-host-mib 19525 --moe-cache-cpu-share 0.00 -lm auto -t 12 -tb 12 -ub 4096 -b 4096
+0.03.704.702 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.09.100.625 W impl: failed to pin the MoE host cache, the rest of it is in pageable memory
+0.11.564.452 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.11.564.763 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.11.576.027 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.11.576.375 I srv  server_run_i: model loaded
+0.11.576.778 I srv  server_on_li: listening on http://localhost:8085
+1.03.260.171 E CUDA error: out of memory
+1.03.260.335 E   current device: 0, in function alloc at D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:824
+1.03.260.337 E   cuMemSetAccess(start_ptr, reserve_size, &access, 1)
+D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error

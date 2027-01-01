@@ -1,0 +1,3 @@
+arm,seeds,n_ok,literal_all,functional_all,prompt_tokens_mean,prompt_tokens_min,prompt_tokens_max,completion_tokens_mean,completion_tokens_min,completion_tokens_max,wall_mean,wall_min,wall_max
+strata_256kctx_120k,4,4,4,4,119921.0,119775.0,120012.0,287.25,244.0,308.0,152.21,143.68,169.67
+strata_256kctx_240k,4,4,4,4,240369.5,240266.0,240634.0,319.75,283.0,382.0,368.9725,359.43,373.98

@@ -1,0 +1,25 @@
+# Key lines excerpted from the llama.cpp server log; sanitized (user profile path -> %USERPROFILE%).
+0.00.570.259 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.589.159 I srv    load_model: loading model 'D:\models\mistral5-nano\NemoChonk-Nano-95B-A7B-Preview-UD-Q2_K_XL.gguf'
+0.03.982.819 I common_moe_cache_fit: MoE cache arguments, 32712 MiB of experts in the CPU:
+0.03.982.837 I common_moe_cache_fit:   experts in the CPU     : kept as given
+0.03.982.838 I common_moe_cache_fit:   --ubatch-size          : 512 (1699 MiB of compute buffers on the devices, the cache keeps 1330 MiB of experts in them during generation)
+0.03.982.839 I common_moe_cache_fit:   --load-mode            : auto (the host weights + 4096 MiB do not fit in the available RAM)
+0.03.982.840 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.03.982.841 I common_moe_cache_fit:   --threads              : 12, batch 12 (not changed)
+0.03.982.842 I common_moe_cache_fit:   --moe-cache-mib        : 306 (7043 free - 3291 model - 1416 context - 1699 compute - 256 margin - 72, at most the 33240 MiB of host weights)
+0.03.982.842 I common_moe_cache_fit:   --moe-cache-host-mib   : 21447 (27375 MiB of RAM available - 808 MiB of other host weights and buffers - 4096 - 1024 for the prompt cache (--cache-ram), the 32712 MiB of host experts do not fit)
+0.03.982.849 I common_moe_cache_fit: same as: --moe-cache-mib 306 --moe-cache-host-mib 21447 --moe-cache-cpu-share 0.00 -lm auto -t 12 -tb 12 -ub 512
+0.04.792.399 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.08.271.863 W impl: MoE cache budget is too small for 1 layers, they are not cached
+0.08.271.869 W impl: MoE cache budget is too small for 1 layers, they are not cached
+0.10.090.085 W impl: MoE cache budget is too small for 2 layers, they are not cached
+0.10.090.092 W impl: MoE cache budget is too small for 2 layers, they are not cached
+0.10.090.092 W impl: MoE cache budget is too small for 1 layers, they are not cached
+0.12.515.459 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+0.12.515.704 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.12.515.733 W srv    load_model: --cache-disk is experimental, its behavior and file format can change in the future
+0.12.530.970 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.12.531.437 I srv  server_run_i: model loaded
+0.12.531.774 I srv  server_on_li: listening on http://localhost:8085
+24.15.721.160 W srv         alloc:  - prompt state size 1468.734 MiB exceeds cache size limit 1024.000 MiB, skipping
