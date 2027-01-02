@@ -21,6 +21,25 @@ Both prompts completed; no OOM; `/health` still ok afterwards. (The original aut
 
 Files: `issue36504_ub512_30k.jsonl`, `engine_logs/llamacpp_issue36504_ub512.log`.
 
+### A2 — PR #36561 follow-up: original command, no `-ub` override
+
+After the `-ub 512 -b 512` run above, the upstream PR for the fit accounting was tested: https://github.com/ggml-org/llama.cpp/pull/36561, head `c302e2a30e1fd92436ffb13c32464276cbc17588` (open at the time of testing). This Windows machine has no CUDA/MSVC toolchain, so the PR head was built in **WSL2 Ubuntu 24.04** with CUDA 12.9.1 (nvcc 12.9.86, `sm_120a`, gcc 13.3; `-DGGML_CUDA=ON -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DCMAKE_CUDA_ARCHITECTURES=120`). Windows-side services on 8081/8083 were stopped; the server ran in WSL and the Windows-side bench reached it on `localhost:8085`.
+
+- Command: the original issue command, unmodified (`-ngl 99 -fa on -ctk q8_0 -ctv q8_0 -np 1 --jinja -c 32768 -cmoe --moe-cache-fit -fitt 256 -cram 1024 -t 12 -tb 12 --reasoning off --temp 0`); no `-ub`/`-b` on the command line.
+- Auto-fit picked: `--ubatch-size 2048` (1789 MiB compute buffers), `--moe-cache-mib 2456` (`7033 free − 2231 model − 226 context − 1789 compute − 256 margin − 72`), `--moe-cache-host-mib 15937` (`22817 MiB` RAM available in WSL), `cpu-share 0.00`, `-lm auto -t 12 -tb 12`. Load 32.0 s.
+- Results (same bench script, `--target-tokens 30000 --trials 2`):
+
+| trial | prompt tokens | completion | finish | prefill tok/s | decode tok/s | wall s | VRAM peak MiB | RAM avail min MiB | cache_n |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | 30,022 | 256 | length | 301.9 | 13.72 | 115.94 | 7,628 | 1,324 | 0 |
+| 2 | 30,022 | 256 | length | 462.0 | 14.70 | 80.97 | 7,630 | 1,585 | 13 |
+
+Both prompts completed with no CUDA errors and the server stayed healthy; the log has no `failed to pin` warning. This is consistent with the PR's diagnosis: the fit now counts the scratch and picks a smaller ubatch (`-ub 2048` vs `-ub 4096` on b13815 / master).
+
+Caveat: WSL2/Linux + CUDA 12.9.1 self-build, and WSL exposes 24 GB RAM (→ `--moe-cache-host-mib 15937`), so decode (13.7–14.7 tok/s) and prefill (302–462 tok/s) are **not comparable** with the Windows b13815 numbers above. This run only tests whether the original command completes on the PR build.
+
+Files: `issue36504_pr36561_original_30k.jsonl`, `engine_logs/llamacpp_pr36561_original.log`.
+
 ## B. HF #14 — KV page-miss check (E1–E4)
 
 Context: comment on https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF/discussions/14 suggested the 128K→256K decode drop (34→28 tok/s) could be KV page misses: with int8 KV at 256K only 8192 hot cells stay in VRAM, the rest lives in pinned host RAM.
