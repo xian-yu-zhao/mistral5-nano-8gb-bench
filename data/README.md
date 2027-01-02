@@ -2,6 +2,8 @@
 
 All JSONL files are UTF-8, one JSON object per line. Generated 2026-12-31 by `bench_mistral5.py` and `bench_mistral5_recall.py`; see `REPORT*.md` for the method and caveats.
 
+> **Follow-up data (2027-01-02):** the llama.cpp #36504 `-ub 512 -b 512` validation and the HF #14 KV page-miss check (E1–E4: `--kv-resident` sweep, 128K expert-pool match, 160K/192K/224K/256K context sweep) are in [`2027-01-02-followup/`](2027-01-02-followup/README.md) with their own README. They are not part of `summary.csv`: `summarize.py` only reads top-level `data/*.jsonl`.
+
 ## Files
 
 | File | Rows | Content |

@@ -1,0 +1,28 @@
+# Key lines excerpted from the Strata engine log (2027-01-02); sanitized (user profile path -> %USERPROFILE%, GPU UUID redacted).
+# config: ctx 262144, int8 KV, --kv-resident 16384, two count trials (prompt ~240K tokens)
+
+[strata] 2027-01-02 15:44:47 engine started: %USERPROFILE%\AppData\Local\Strata\components\shapes\nemochonk\engine\0.1.99-windows-x86_64-cuda-cuda13\strata-nemochonk.exe --serve --model D:\models\mistral5-nano\NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-IQ2_XS.gguf --ctx 262144 --kv q8_0 --kv-resident 16384 --ram-gib 22.39
+[ncx] streamed DSA KV ON (explicit (--kv-resident)): full 262144 cells in pinned host RAM (1.56 GiB max, lazy=ON, pin cap 14.09 GiB) + 16384 VRAM hot-page cells (100.0 MiB), bulk prompt DMA ON, kv=q8_0
+[ncx] streamed DSA KV: indexer keys of all 262144 cells in VRAM (512.0 MiB)
+[ncx] ARCH dev0 NVIDIA GeForce RTX 5060 Laptop GPU [pci=0000:01:00.0 uuid=GPU-<redacted>]: sm_120, 26 SMs, L2 32 MiB, VRAM 7.9 GiB (discrete) -> class BW-small, table: RTX 5080/5070 Ti/5070/5060 Ti (Vast, nc-vast 12-18): pool mode is copy/miss bound; prefill chunk 1024; CPU experts only on slow host links; dp4a experts + adaptive MTP | w1 rows/warp 4, w2 passes 4, graphs on (T<=8), scratch 1/8 [16..128] slots, reserve 0.375 GiB, drafting default on, tmax 1024, experts int8 dp4a, int8 activations
+[ncx-sm120] ACTIVE_FEATURES arch=sm_120 planar_kv=off(q8_0) idx_fp16=off iq_single=off prefill=off
+[ncx] PLAN: context 0.78 + trunk 2.09 + state 0.63 (kv_max 1.56) + scratch 0.46 + experts 3.30 (pool 1568) = 7.27 GiB of budget 7.64 GiB
+[ncx] host link 28.4 GB/s (pinned H2D): CPU experts off (off at >= 18 GB/s)
+[ncx] pinned RAM tier: 22.39 GiB allocation failed (out of memory); backing off
+[ncx] pinned RAM tier: 16.79 GiB allocation failed (out of memory); backing off
+[ncx] experts: POOL 946 exact-size hot slots + 111 scratch x 2.16 MiB (1.87 GiB VRAM), pinned RAM 12.59 GiB, pageable RAM 3.09 GiB, seeded 946 hot experts in 9.8s
+[ncx] READY: trunk 2.72 GiB + experts 1.87 GiB (pool) + state 0.61 GiB; GPU used 7.15 GiB of 7.93 GiB (plan 7.27 GiB, delta -123 MiB); load 12.9s
+[ncx] serve: auto conversation cache = 1024 MiB (free RAM 4.7 GiB)
+[ncx] serve: speculative decode on (experts in VRAM 7%, expected hit mass 31%)
+[ncx] serve: host-RAM conversation cache ON (1024 MiB, 12 slots, min 1024 tokens)
+[pp-pool] prefill chunk 4096 (super 4096, S=1, decode 512): 1.16 GiB borrowed from 695 hot slots (695 evicted, 73%), 232 stg groups, 2 ms
+[pp-pool] + 16 staging slots (0.03 GiB), scratch region now 127 slots (63/half)
+[pp-pool] + 1-layer streamed-KV VRAM mirror (K+V+idx, 239997 cells, 183.1 MiB)
+[pp-pool] restored 694 experts (1 reused untouched, zero copy), 230 ms issue (prefill 231.57s since begin)
+[pp-pool] PCIe during the prefill: 573.88 GiB of expert slabs uploaded in 231.34s = 2.48 GiB/s (2.66 GB/s) average, 338438 expert copies
+[pp-pool] prefill chunk 4096 (super 4096, S=1, decode 512): 1.16 GiB borrowed from 695 hot slots (695 evicted, 73%), 233 stg groups, 2 ms
+[pp-pool] + 16 staging slots (0.03 GiB), scratch region now 127 slots (63/half)
+[pp-pool] + 1-layer streamed-KV VRAM mirror (K+V+idx, 239996 cells, 183.1 MiB)
+[pp-pool] restored 694 experts (1 reused untouched, zero copy), 243 ms issue (prefill 223.20s since begin)
+[pp-pool] PCIe during the prefill: 571.05 GiB of expert slabs uploaded in 222.96s = 2.56 GiB/s (2.75 GB/s) average, 336864 expert copies
+[kv] hot-page VRAM cache stats: 3798885 hits, 411803 misses (90.22% VRAM hit rate)
